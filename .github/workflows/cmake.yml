@@ -92,6 +92,9 @@ jobs:
       - name: Verify cmake
         run: cmake --version
 
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
       #Global Setup
       - name: Checkout GP2040-CE
         uses: actions/checkout@v6.0.1

@@ -11,6 +11,11 @@
 
 #define BOARD_CONFIG_LABEL "Flatbox Ultra"
 
+// Closest upstream preset: configs/FlatboxRev8/BoardConfig.h (not a drop-in).
+// Same: D-pad GPIO 16/10/11/9; B3/B4/R1/L1 on 18/25/27/29; S1/S2/L3/R3/A1/A2; defaults/MODE_*
+// Differs: Ultra B1/B2/R2/L2 = 28/26/24/19 vs Rev8 19/24/26/28; USB D+ = 22 vs 20;
+// Ultra uses GPIO 20/21 for I2C display (Rev8: ASSIGNED_TO_ADDON); Ultra adds FN/turbo/jslider/SOCD/LED/Xbone passthrough/keyboard host/focus.
+
 // Main pin mapping Configuration
 
 //                                                  // flatbox-led | GP2040 | Xinput | Switch  | PS3/4/5  | Dinput | Arcade |
@@ -81,7 +86,7 @@
 #define BOARD_LEDS_PIN 15
 #define REVERSE_LED_PIN -1
 #define LEDS_THEME_INDEX 1
-#define LED_BRIGHTNESS_MAXIMUM 150
+#define LED_BRIGHTNESS_MAXIMUM 100
 #define LED_BRIGHTNESS_STEPS 5
 #define LED_FORMAT LED_FORMAT_GRB
 #define LEDS_PER_PIXEL 1

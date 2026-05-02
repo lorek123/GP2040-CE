@@ -5,7 +5,7 @@ target_include_directories(NeoPico PUBLIC
  src
  )
 
-pico_generate_pio_header(NeoPico ${CMAKE_CURRENT_LIST_DIR}/src/ws2812.pio OUTPUT_DIR ${CMAKE_CURRENT_LIST_DIR}/src/generated)
+pico_generate_pio_header(NeoPico ${CMAKE_CURRENT_LIST_DIR}/src/ws2812.pio OUTPUT_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
 
 target_link_libraries(NeoPico PUBLIC
 pico_stdlib

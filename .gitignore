@@ -6,6 +6,12 @@ configs/MyBoard
 .DS_Store
 build/
 
+# Local / experimental CMake build trees (not CI)
+build-docker*/
+build-final/
+build-agent-test/
+build-flatbox-ultra/
+
 .*.sw*
 compile_commands.json
 lib/httpd/fsdata.c
