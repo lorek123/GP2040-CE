@@ -14,6 +14,14 @@ class StatsScreen : public GPScreen {
     protected:
         virtual void drawScreen();
         uint16_t prevButtonState = 0;
+
+        GPLabel* header = nullptr;
+        GPLabel* version = nullptr;
+        GPLabel* build = nullptr;
+        GPLabel* board = nullptr;
+        GPLabel* boardType = nullptr;
+        GPLabel* arch = nullptr;
+        GPLabel* exit = nullptr;
 };
 
 #endif

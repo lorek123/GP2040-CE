@@ -1,4 +1,55 @@
-cmake_minimum_required(VERSION 3.13)
+# == DO NOT EDIT THE FOLLOWING LINES for the Raspberry Pi Pico VS Code Extension to work ==
+if(WIN32)
+    set(USERHOME $ENV{USERPROFILE})
+else()
+    set(USERHOME $ENV{HOME})
+endif()
+set(sdkVersion 2.2.0)
+set(toolchainVersion 14_2_Rel1)
+set(picotoolVersion 2.2.0-a4)
+set(picoVscode ${USERHOME}/.pico-sdk/cmake/pico-vscode.cmake)
+if (EXISTS ${picoVscode})
+    include(${picoVscode})
+endif()
+# ====================================================================================
+if(DEFINED ENV{PICO_BOARD})
+  set(PICO_BOARD $ENV{PICO_BOARD} CACHE STRING "Board type")
+else()
+  set(PICO_BOARD pico CACHE STRING "Board type")
+endif()
+
+if(DEFINED ENV{PICO_PLATFORM})
+  set(PICO_PLATFORM $ENV{PICO_PLATFORM} CACHE STRING "Board platform")
+else()
+  set(PICO_PLATFORM rp2040 CACHE STRING "Board platform")
+endif()
+
+if(DEFINED ENV{GP2040_BOARDCONFIG})
+  set(GP2040_BOARDCONFIG $ENV{GP2040_BOARDCONFIG})
+elseif(NOT DEFINED GP2040_BOARDCONFIG)
+  set(GP2040_BOARDCONFIG Pico)
+endif()
+
+# check for existing cmake files in the event of changing PICO_BOARD or PICO_PLATFORM
+if (GP2040_BOARDCONFIG)
+  message("GP2040-CE board config is set: ${GP2040_BOARDCONFIG}")
+  set(GP2040_BOARD_CONFIG_FILE "${CMAKE_CURRENT_LIST_DIR}/configs/${GP2040_BOARDCONFIG}/${GP2040_BOARDCONFIG}.cmake")
+
+  if (EXISTS "${GP2040_BOARD_CONFIG_FILE}")
+    # include the board config file
+    message(STATUS "Using board config file: ${GP2040_BOARD_CONFIG_FILE}")
+    message(STATUS "${PICO_BOARD_HEADER_DIRS}")
+
+    set(PICO_BOARD_HEADER_DIRS "${CMAKE_CURRENT_LIST_DIR}/configs/${GP2040_BOARDCONFIG}")
+
+    include("${GP2040_BOARD_CONFIG_FILE}")
+  else()
+    # skip the config and fall back to defaults
+    # message(FATAL_ERROR "GP2040_BOARDCONFIG '${GP2040_BOARDCONFIG}' not found.\n" "Expected: ${GP2040_BOARD_CONFIG_FILE}")
+  endif()
+endif()
+
+cmake_minimum_required(VERSION 3.10...4.0)
 include(CMakePrintHelpers)
 
 # enable compile commands for use by IDE autocompletion
@@ -8,8 +59,8 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # note: this must happen before project()
 include(pico_sdk_import.cmake)
 
-if (PICO_SDK_VERSION_STRING VERSION_LESS "1.5.0")
-  message(FATAL_ERROR "Raspberry Pi Pico SDK version 1.5.0 (or later) required. Your version is ${PICO_SDK_VERSION_STRING}")
+if (PICO_SDK_VERSION_STRING VERSION_LESS "2.2.0")
+  message(FATAL_ERROR "Raspberry Pi Pico SDK version 2.2.0 (or later) required. Your version is ${PICO_SDK_VERSION_STRING}")
 endif()
 
 # set the version for webconfig, etc. based on git
@@ -35,12 +86,6 @@ message("GIT_REPO_BUILD_ID is ${GIT_REPO_BUILD_ID}")
 project(GP2040-CE LANGUAGES C CXX ASM VERSION ${CMAKE_GIT_REPO_VERSION})
 set(CMAKE_C_STANDARD 11)
 set(CMAKE_CXX_STANDARD 17)
-
-if(DEFINED ENV{GP2040_BOARDCONFIG})
-  set(GP2040_BOARDCONFIG $ENV{GP2040_BOARDCONFIG})
-elseif(NOT DEFINED GP2040_BOARDCONFIG)
-  set(GP2040_BOARDCONFIG Pico)
-endif()
 
 if(DEFINED ENV{SKIP_SUBMODULES})
   set(SKIP_SUBMODULES $ENV{SKIP_SUBMODULES})
@@ -124,6 +169,8 @@ compile_proto()
 #pull in tinyUSB
 set(PICO_TINYUSB_PATH "${CMAKE_CURRENT_LIST_DIR}/lib/tinyusb")
 
+set(PICO_USE_FASTEST_SUPPORTED_CLOCK 1)
+
 # initialize the Raspberry Pi Pico SDK
 pico_sdk_init()
 
@@ -135,7 +182,7 @@ add_subdirectory(lib)
 
 if(CMAKE_BUILD_TYPE STREQUAL "Debug")
   # Activate some compiler / linker options to aid us with diagnosing stack space issues in Debug builds
-  add_compile_options(-fstack-usage -Wstack-usage=500)
+  add_compile_options(-fstack-usage -Wstack-usage=500 -Wnull-dereference -Wcast-align -Wimplicit-fallthrough)
   add_compile_definitions(PICO_USE_STACK_GUARDS=1)
 endif()
 
@@ -152,6 +199,11 @@ src/addonmanager.cpp
 src/playerleds.cpp
 src/drivers/shared/xinput_host.cpp
 src/drivers/shared/xgip_protocol.cpp
+src/drivers/shared/xsm3/excrypt_des.c
+src/drivers/shared/xsm3/excrypt_parve.c
+src/drivers/shared/xsm3/excrypt_sha.c
+src/drivers/shared/xsm3/usbdsec.c
+src/drivers/shared/xsm3/xsm3.c
 src/drivers/astro/AstroDriver.cpp
 src/drivers/egret/EgretDriver.cpp
 src/drivers/hid/HIDDriver.cpp
@@ -164,8 +216,12 @@ src/drivers/ps3/PS3Driver.cpp
 src/drivers/ps4/PS4Auth.cpp
 src/drivers/ps4/PS4AuthUSBListener.cpp
 src/drivers/ps4/PS4Driver.cpp
+src/drivers/p5general/P5GeneralAuth.cpp
+src/drivers/p5general/P5GeneralAuthUSBListener.cpp
+src/drivers/p5general/P5GeneralDriver.cpp
 src/drivers/psclassic/PSClassicDriver.cpp
 src/drivers/switch/SwitchDriver.cpp
+src/drivers/switchpro/SwitchProDriver.cpp
 src/drivers/xbone/XBOneAuth.cpp
 src/drivers/xbone/XBOneAuthUSBListener.cpp
 src/drivers/xbone/XBOneDriver.cpp
@@ -198,6 +254,7 @@ src/display/ui/screens/RestartScreen.cpp
 src/display/ui/screens/StatsScreen.cpp
 src/display/ui/screens/SplashScreen.cpp
 src/display/ui/screens/DisplaySaverScreen.cpp
+src/display/ui/screens/SystemErrorScreen.cpp
 src/display/GPGFX.cpp
 src/display/GPGFX_UI.cpp
 src/drivermanager.cpp
@@ -215,6 +272,7 @@ src/addons/analog.cpp
 src/addons/board_led.cpp
 src/addons/bootsel_button.cpp
 src/addons/focus_mode.cpp
+src/addons/he_trigger.cpp
 src/addons/buzzerspeaker.cpp
 src/addons/dualdirectional.cpp
 src/addons/keyboard_host.cpp
@@ -237,6 +295,7 @@ src/addons/tilt.cpp
 src/addons/spi_analog_ads1256.cpp
 src/addons/gamepad_usb_host.cpp
 src/addons/gamepad_usb_host_listener.cpp
+src/addons/tg16_input.cpp
 src/animationstation/animation.cpp
 src/animationstation/animationstation.cpp
 src/animationstation/effects/chase.cpp
@@ -281,6 +340,7 @@ headers
 headers/addons
 headers/configs
 headers/drivers
+headers/drivers/shared
 headers/events
 headers/interfaces
 headers/interfaces/i2c

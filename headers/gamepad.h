@@ -82,7 +82,7 @@ public:
 	/**
 	 * @brief Check for a hotkey combination press. Checks aux, buttons, and dpad.
 	 */
-	inline bool __attribute__((always_inline)) pressedHotkey(const HotkeyEntry hotkey) {
+	inline bool __attribute__((always_inline)) pressedHotkey(const HotkeyEntry &hotkey) {
 		return (hotkey.action != 0 && pressedButton(hotkey.buttonsMask) &&
 				pressedDpad(hotkey.dpadMask) && pressedAux(hotkey.auxMask));
 	}
@@ -188,12 +188,13 @@ public:
 	GamepadButtonMapping *mapAnalogRSYNeg;
 	GamepadButtonMapping *mapAnalogRSYPos;
 	GamepadButtonMapping *map48WayMode;
+	GamepadButtonMapping *mapFocusMode;
 
 	// gamepad specific proxy of debounced buttons --- 1 = active (inverse of the raw GPIO)
 	// see GP2040::debounceGpioGetAll for details
 	Mask_t debouncedGpio;
 
-	bool userRequestedReinit = false;
+	uint32_t lastReinitProfileNumber = 0;
 
 	// These are special to SOCD
 	inline static const SOCDMode resolveSOCDMode(const GamepadOptions& options) {
@@ -206,9 +207,6 @@ public:
 	};
 
 private:
-
-	uint8_t getModifier(uint8_t code);
-	uint8_t getMultimedia(uint8_t code);
 	void processHotkeyAction(GamepadHotkey action);
 
 	GamepadOptions & options;
@@ -218,6 +216,8 @@ private:
 
 	HotkeyEntry hotkeys[16];
 	GamepadHotkey lastAction = HOTKEY_NONE;
+
+	absolute_time_t disableFocusModeTimeout = nil_time;
 };
 
 #endif

@@ -54,6 +54,7 @@ private:
         SET_INPUT_MODE_PS3,
         SET_INPUT_MODE_PS4,
         SET_INPUT_MODE_PS5,
+        SET_INPUT_MODE_P5GENERAL,
         SET_INPUT_MODE_XBONE,
         SET_INPUT_MODE_NEOGEO,
         SET_INPUT_MODE_MDMINI,
@@ -61,7 +62,8 @@ private:
         SET_INPUT_MODE_EGRET,
         SET_INPUT_MODE_ASTRO,
         SET_INPUT_MODE_PSCLASSIC,
-        SET_INPUT_MODE_XBOXORIGINAL
+        SET_INPUT_MODE_XBOXORIGINAL,
+        SET_INPUT_MODE_SWITCH_PRO,
     };
     BootAction getBootAction();
     void getReinitGamepad(Gamepad * gamepad);
@@ -71,8 +73,8 @@ private:
     void deinitializeStandardGpio();
 
     // event handling checking
-    void checkRawState(GamepadState prevState, GamepadState currState);
-    void checkProcessedState(GamepadState prevState, GamepadState currState);
+    void checkRawState(const GamepadState& prevState, const GamepadState& currState);
+    void checkProcessedState(const GamepadState& prevState, const GamepadState& currState);
 
     // input mask, action
     std::map<uint32_t, int32_t> bootActions;

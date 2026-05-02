@@ -149,6 +149,12 @@ LayoutManager::LayoutList LayoutManager::getLeftLayout(uint16_t index) {
             return drawBoardDefinedAlt3A();
         case BUTTON_LAYOUT_BOARD_DEFINED_ALT4_A:
             return drawBoardDefinedAlt4A();
+        case BUTTON_LAYOUT_BOARD_DEFINED_ALT5_A:
+            return drawBoardDefinedAlt5A();
+        case BUTTON_LAYOUT_BOARD_DEFINED_ALT6_A:
+            return drawBoardDefinedAlt6A();   
+        case BUTTON_LAYOUT_BOARD_DEFINED_ALT7_A:
+            return drawBoardDefinedAlt7A();    
         default:
             break;
     }
@@ -251,6 +257,12 @@ LayoutManager::LayoutList LayoutManager::getRightLayout(uint16_t index) {
             return this->drawBoardDefinedAlt3B();
         case BUTTON_LAYOUT_BOARD_DEFINED_ALT4_B:
             return this->drawBoardDefinedAlt4B();
+        case BUTTON_LAYOUT_BOARD_DEFINED_ALT5_B:
+            return this->drawBoardDefinedAlt5B();
+        case BUTTON_LAYOUT_BOARD_DEFINED_ALT6_B:
+            return this->drawBoardDefinedAlt6B();
+        case BUTTON_LAYOUT_BOARD_DEFINED_ALT7_B:
+            return this->drawBoardDefinedAlt7B();
         default:
             break;
     }
@@ -745,6 +757,30 @@ LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt4A() {
 #endif
 }
 
+LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt5A() {
+#ifdef DEFAULT_BOARD_LAYOUT_A_ALT5
+    return DEFAULT_BOARD_LAYOUT_A_ALT5;
+#else
+    return {};
+#endif
+}
+
+LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt6A() {
+#ifdef DEFAULT_BOARD_LAYOUT_A_ALT6
+    return DEFAULT_BOARD_LAYOUT_A_ALT6;
+#else
+    return {};
+#endif
+}
+
+LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt7A() {
+#ifdef DEFAULT_BOARD_LAYOUT_A_ALT7
+    return DEFAULT_BOARD_LAYOUT_A_ALT7;
+#else
+    return {};
+#endif
+}
+
 LayoutManager::LayoutList LayoutManager::drawBoardDefinedB() {
 #ifdef DEFAULT_BOARD_LAYOUT_B
     return DEFAULT_BOARD_LAYOUT_B;
@@ -754,7 +790,7 @@ LayoutManager::LayoutList LayoutManager::drawBoardDefinedB() {
 }
 
 LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt0B() {
-#ifdef DEFAULT_BOARD_LAYOUT_B_ALT1
+#ifdef DEFAULT_BOARD_LAYOUT_B_ALT0
     return DEFAULT_BOARD_LAYOUT_B_ALT0;
 #else
     return {};
@@ -788,6 +824,30 @@ LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt3B() {
 LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt4B() {
 #ifdef DEFAULT_BOARD_LAYOUT_B_ALT4
     return DEFAULT_BOARD_LAYOUT_B_ALT4;
+#else
+    return {};
+#endif
+}
+
+LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt5B() {
+#ifdef DEFAULT_BOARD_LAYOUT_B_ALT5
+    return DEFAULT_BOARD_LAYOUT_B_ALT5;
+#else
+    return {};
+#endif
+}
+
+LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt6B() {
+#ifdef DEFAULT_BOARD_LAYOUT_B_ALT6
+    return DEFAULT_BOARD_LAYOUT_B_ALT6;
+#else
+    return {};
+#endif
+}
+
+LayoutManager::LayoutList LayoutManager::drawBoardDefinedAlt7B() {
+#ifdef DEFAULT_BOARD_LAYOUT_B_ALT7
+    return DEFAULT_BOARD_LAYOUT_B_ALT7;
 #else
     return {};
 #endif
