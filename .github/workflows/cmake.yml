@@ -2,7 +2,7 @@ name: CMake
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "flatbox-ultra-0.8"]
   pull_request:
     branches: ["main"]
   #  pull_request_target:
@@ -29,6 +29,7 @@ on:
           - FlatboxRev5USBPassthrough
           - FlatboxRev5Southpaw
           - FlatboxRev8
+          - Flatbox-Ultra
           - Granola
           - GranolaBeacon
           - AdafruitKB2040
@@ -122,6 +123,8 @@ jobs:
       - id: set-matrix
         run: |
           CONFIG_DIRS=$(ls -d ./configs/*/ | cut -f3 -d'/' | jq -R -s -c 'split("\n")[:-1]')
+          # Fork branch: only build the Flatbox Ultra
+          if [ "${{ github.ref_name }}" = "flatbox-ultra-0.8" ]; then CONFIG_DIRS='["Flatbox-Ultra"]'; fi
           echo "matrix=$CONFIG_DIRS" >> $GITHUB_OUTPUT
   build:
     needs: [call-node-workflow, build-config-list]
