@@ -24,3 +24,7 @@ www/src_gen/enums.ts
 
 # Language Server config
 .clangd
+
+# Local Flatbox Ultra build output
+/build-0.8/
+/build-0.8.*.log
